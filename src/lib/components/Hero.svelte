@@ -32,7 +32,10 @@
 <span class="out"><span class="key">custody</span>  self — we hold nothing</span>
 <span class="out"><span class="key">source</span>   100% open · app + services</span>
 <span class="out"><span class="key">audited</span>  Safe v1.4.1 · WebAuthn signer</span>
-<span class="out"><span class="key">trust</span>    <span class="ok">none required</span></span>
+<span class="out"
+					><span class="key">trust</span>    Apple / Google passkeys, <span class="ok">not us</span
+					></span
+				>
 <span class="prompt blink">$ <span class="caret">▍</span></span></pre>
 		</div>
 	</div>
