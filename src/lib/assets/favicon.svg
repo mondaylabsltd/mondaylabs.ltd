@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+	<title>Monday Labs</title>
+	<rect width="32" height="32" rx="8" fill="#0a0b0d" />
+	<rect x="0.6" y="0.6" width="30.8" height="30.8" rx="7.4" fill="none" stroke="#ffffff" stroke-opacity="0.12" />
+	<path d="M7 23.5V9L16 18L25 9V23.5" fill="none" stroke="#e8eaef" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+	<circle cx="16" cy="18" r="1.9" fill="#5eead4" />
+</svg>

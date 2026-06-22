@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+	<defs>
+		<radialGradient id="glow" cx="50%" cy="0%" r="70%">
+			<stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.20" />
+			<stop offset="70%" stop-color="#2dd4bf" stop-opacity="0" />
+		</radialGradient>
+		<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+			<path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.05" />
+		</pattern>
+	</defs>
+
+	<rect width="1200" height="630" fill="#0a0b0d" />
+	<rect width="1200" height="630" fill="url(#grid)" />
+	<rect width="1200" height="630" fill="url(#glow)" />
+
+	<g transform="translate(96, 232)">
+		<g transform="scale(1.6)">
+			<rect width="32" height="32" rx="8" fill="#131720" stroke="#ffffff" stroke-opacity="0.12" />
+			<path d="M7 23.5V9L16 18L25 9V23.5" fill="none" stroke="#e8eaef" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+			<circle cx="16" cy="18" r="1.9" fill="#5eead4" />
+		</g>
+		<text x="68" y="36" font-family="Inter, sans-serif" font-size="30" font-weight="600" fill="#e8eaef">
+			Monday<tspan fill="#9aa1ad" font-weight="500"> Labs</tspan>
+		</text>
+	</g>
+
+	<text x="96" y="360" font-family="Inter, sans-serif" font-size="72" font-weight="600" letter-spacing="-2" fill="#e8eaef">
+		Crypto software you
+	</text>
+	<text x="96" y="444" font-family="Inter, sans-serif" font-size="72" font-weight="600" letter-spacing="-2" fill="#e8eaef">
+		don't have to <tspan fill="#5eead4">trust.</tspan>
+	</text>
+
+	<text x="96" y="520" font-family="'JetBrains Mono', monospace" font-size="24" fill="#9aa1ad">
+		open source · self-custodial · verifiable by design
+	</text>
+</svg>

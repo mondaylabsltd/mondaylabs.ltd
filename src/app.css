@@ -1,0 +1,210 @@
+:root {
+	/* Surfaces */
+	--bg: #0a0b0d;
+	--bg-elev: #0f1115;
+	--surface: #131720;
+	--surface-2: #171c26;
+
+	/* Lines */
+	--border: rgba(255, 255, 255, 0.08);
+	--border-strong: rgba(255, 255, 255, 0.16);
+
+	/* Text */
+	--text: #e8eaef;
+	--text-muted: #9aa1ad;
+	--text-faint: #646b78;
+
+	/* Accent (single, restrained) */
+	--accent: #5eead4;
+	--accent-strong: #2dd4bf;
+	--accent-dim: rgba(94, 234, 212, 0.12);
+	--accent-glow: rgba(45, 212, 191, 0.18);
+
+	/* Type */
+	--font-sans:
+		'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	/* Metrics */
+	--maxw: 1140px;
+	--radius: 14px;
+	--radius-sm: 10px;
+	--ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+body {
+	margin: 0;
+	background-color: var(--bg);
+	color: var(--text);
+	font-family: var(--font-sans);
+	font-size: 16px;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	overflow-x: hidden;
+	/* Faint grid + soft accent glow near the top of the page */
+	background-image:
+		radial-gradient(900px 500px at 50% -8%, var(--accent-glow), transparent 70%),
+		linear-gradient(var(--border) 1px, transparent 1px),
+		linear-gradient(90deg, var(--border) 1px, transparent 1px);
+	background-size:
+		100% 100%,
+		56px 56px,
+		56px 56px;
+	background-position:
+		0 0,
+		center -1px,
+		center -1px;
+	background-attachment: fixed, fixed, fixed;
+}
+
+/* The grid should fade out as you scroll down so content sections stay clean */
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: -1;
+	background: linear-gradient(180deg, transparent 0%, var(--bg) 78%);
+}
+
+h1,
+h2,
+h3,
+h4 {
+	margin: 0;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+	color: var(--text);
+}
+
+p {
+	margin: 0;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+::selection {
+	background: var(--accent-dim);
+	color: var(--text);
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+/* Layout helpers */
+.container {
+	width: 100%;
+	max-width: var(--maxw);
+	margin-inline: auto;
+	padding-inline: 24px;
+}
+
+.section {
+	padding-block: clamp(72px, 11vw, 132px);
+}
+
+.eyebrow {
+	font-family: var(--font-mono);
+	font-size: 0.78rem;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	color: var(--accent);
+	text-transform: none;
+}
+
+.muted {
+	color: var(--text-muted);
+}
+
+/* Buttons */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.72em 1.25em;
+	border-radius: var(--radius-sm);
+	font-family: var(--font-sans);
+	font-size: 0.95rem;
+	font-weight: 550;
+	line-height: 1;
+	cursor: pointer;
+	border: 1px solid transparent;
+	transition:
+		transform 0.18s var(--ease),
+		background-color 0.18s var(--ease),
+		border-color 0.18s var(--ease),
+		color 0.18s var(--ease);
+}
+
+.btn:hover {
+	transform: translateY(-1px);
+}
+
+.btn-primary {
+	background: var(--accent);
+	color: #06231f;
+	font-weight: 600;
+}
+
+.btn-primary:hover {
+	background: var(--accent-strong);
+}
+
+.btn-ghost {
+	background: transparent;
+	border-color: var(--border-strong);
+	color: var(--text);
+}
+
+.btn-ghost:hover {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+/* Scroll reveal (driven by the `reveal` action) */
+.reveal {
+	transition:
+		opacity 0.7s var(--ease),
+		transform 0.7s var(--ease);
+}
+
+.reveal[data-revealed='false'] {
+	opacity: 0;
+	transform: translateY(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal {
+		transition: none;
+	}
+	.reveal[data-revealed='false'] {
+		opacity: 1;
+		transform: none;
+	}
+}
